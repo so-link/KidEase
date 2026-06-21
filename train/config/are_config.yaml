@@ -1,0 +1,60 @@
+# 种子号
+SEED: 30
+
+# 训练迭代次数
+EPOCH: 60
+# 多少轮次评估一次
+EVAL_STEP: 1
+# 批次大小
+BATCH_SIZE: 32
+# 专家数量
+MOE_NUM: 2
+
+# 属性是否根据年龄划分
+AGE_SPLIT: False
+# 多专家辅助损失权重
+AUX_WEIGHT: 0.1
+
+# 模态名称
+# section: {face, vocal}
+MODAL_SET: ["face"]
+CHECK_POINTS: {"face": "your_save_path/face_checkpoint.pth.tar",
+              "vocal": "your_save_path/vocal_cnn6_pre_new2/vocal_checkpoint.pth.tar"}
+
+CLIP_CHECK_POINTS: {"face": "your_save_path/downstream.pth",
+                    "vocal": "your_save_path/CLAP_weights_2023.pth"}
+
+ATTR_CHECK_POINTS: {"face": "your_save_path/attrmatch/attr_dic.pt",
+                    "vocal": "your_save_path/attrmatch/attr_dic.pt"}            
+
+EXTRACT_NUM: 512
+HIDDEN_NUM: 64
+
+# 数据存储和信息路径
+DATA_PATH: '/Pain_processed'
+DATA_INFO: '/dataset/data.json'
+
+# 使用到的中心集['广州', '上海', '北京', '河南', '西安', '湖南', '安徽', '重庆', '浙江']
+CENTERS: ['广州', '上海', '北京', '河南', '西安', '湖南', '安徽', '重庆', '浙江']
+# 选取训练的年龄段("0","1-3","4-7","8+",all)
+AGE: "all"
+# 选取训练的标签段([0,10])
+LABEL_RANGE: [0,10]
+
+# 日志及模型保存路径
+LOG_PATH: '/your_save_path/logs'
+
+# 学习率
+LR: 0.0001
+# 正则化衰减
+WEIGHT_DECAY: 0.0001
+# 学习衰减步数及衰减倍率
+STEP_SIZE: 20
+GAMMA: 0.1
+
+# 主进程部署ip+端口
+MASTER_ADDR: 'localhost'
+MASTER_PORT: '12345'
+
+# dataloader进程数
+NUM_WORKERS: 8
