@@ -32,7 +32,11 @@ We utilize pretrained weights from three open-source models, all available at th
 | EmoCLIP | [https://github.com/NickyFot/EmoCLIP](https://github.com/NickyFot/EmoCLIP.git) |
 | MSCLAP | [https://github.com/microsoft/CLAP](https://github.com/microsoft/CLAP.git) |
 
-> **Note:** Our trained KidEase model weights and the MPP dataset are **not publicly available** due to patient privacy constraints.
+> **Note:** Our trained KidEase model weights are **not publicly available** due to patient privacy constraints.
+
+## Data availability
+
+The multicenter pediatric pain (MPP) dataset is publicly available at [https://doi.org/10.5281/zenodo.24674680](https://doi.org/10.5281/zenodo.24674680). The release includes facial-video and audio embeddings, Qwen-derived phenotype text and corresponding text embeddings, and mean FLACC pain scores.
 
 ## Usage
 
