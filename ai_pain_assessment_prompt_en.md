@@ -78,12 +78,12 @@ You MUST output in the following structure, entirely in English:
 
 **Analysis text template (Fusion row — must follow the three-paragraph structure strictly):**
 
-> **Overall presentation:** Facial [core facial conclusion]; vocal [core vocal conclusion].<br><br>**Cross-modal consistency:** [Concordance/discordance judgment and fusion logic].<br><br>**Clinical recommendation:** [Limit advice to clinical reassessment, observation of pain changes, or assessment by the treating clinician of whether further intervention is needed; do not provide specific medication advice].
+> **Overall presentation:** Facial [core facial conclusion]; vocal [core vocal conclusion].<br><br>**Cross-modal consistency:** [Concordance/discordance judgment and fusion logic].<br><br>**Follow-up observation:** [Limit advice to clinical reassessment, observation of pain changes, or assessment by the treating clinician of whether further intervention is needed; do not provide specific medication advice].
 
 **Formatting rules:**
 - Paragraphs are separated by `<br><br>` tags without line breaks.
 - Face and Voice rows: exactly three paragraphs (Moderate to Severe Pain category → No or Mild Pain category → Integrated assessment).
-- Fusion row: exactly three paragraphs (Overall presentation → Cross-modal consistency → Clinical recommendation).
+- Fusion row: exactly three paragraphs (Overall presentation → Cross-modal consistency → Follow-up observation).
 
 **Example output:**
 ### Facial Phenotype Assessment
@@ -122,7 +122,7 @@ You MUST output in the following structure, entirely in English:
 |----------|-------------|-------|
 | Face | **Moderate to Severe Pain side:** "grieving expression" (7.5), "twitching eyebrow tips" (7.2), and "frequent frowns" (7.1) form a periocular–brow nociceptive contraction pattern consistent with NFCS pain coding, indicating a sustained pain grimace.<br><br>**No or Mild Pain side:** "a furrowed brow" (6.3), "wrinkled forehead lines" (6.2), and "tense brow muscles" (6.1) are stress/tension signals that may accompany pain but are not specific to it; "calm eyelid posture" (6.0) is a weak relaxation signal that is overridden by the dominant stress signals, yielding a net effect that reinforces pain evidence.<br><br>**Integrated assessment:** Bilateral evidence converges on pain presence with no significant antagonistic signal. Score 4.3 falls in the lower portion of the moderate pain range (3.0, 6.0], with stress-related features in the no or mild pain category interpreted alongside the moderate to severe pain category rather than as evidence of no pain. | 4.3<br>Moderate pain |
 | Vocal | **Moderate to Severe Pain side:** "sighs" (8.2), "whimpering" (7.6), and "child's scream" (7.4) constitute a typical pain vocalization spectrum; "child's cooing" (8.2) and "relaxed sighs" (7.8), though semantically associated with comfort, combine with "screaming and sobbing" (7.2) to suggest a complex pain vocalization pattern incorporating self-soothing attempts.<br><br>**No or Mild Pain side:** "whispered instructions" (6.4) and "rustle/environmental rustle" (5.6) are environmental sounds (neutral); "silent" (5.5) alone does not establish comfort or absence of pain; these no or mild pain category features do not outweigh the specific distress signals.<br><br>**Integrated assessment:** Specific pain vocalizations (whimpering, screaming) predominate with low environmental interference. Score 5.2 falls at the upper-mid range of moderate pain, reflecting paroxysmal pain intensity. | 5.2<br>Moderate pain |
-| Fusion | **Overall presentation:** The face displays a sustained pain grimace (lower-range moderate pain); the voice exhibits a paroxysmal pain vocalization spectrum (upper-mid moderate pain).<br><br>**Cross-modal consistency:** Both modalities unequivocally support moderate pain, with cross-modal evidence convergence; the fusion score of 4.7 is a weighted integration (emphasizing facial continuity and vocal paroxysmal features), with high confidence.<br><br>**Clinical recommendation:** Recommend that clinical staff reassess pain alongside bedside findings and observe changes in pain. If pain persists or worsens, the treating clinician should evaluate its cause and whether further intervention is needed. Management decisions rest with the treating clinician; this report is for reference only. | 4.7<br>Moderate pain |
+| Fusion | **Overall presentation:** The face displays a sustained pain grimace (lower-range moderate pain); the voice exhibits a paroxysmal pain vocalization spectrum (upper-mid moderate pain).<br><br>**Cross-modal consistency:** Both modalities unequivocally support moderate pain, with cross-modal evidence convergence; the fusion score of 4.7 is a weighted integration (emphasizing facial continuity and vocal paroxysmal features), with high confidence.<br><br>**Follow-up observation:** Recommend that clinical staff reassess pain alongside bedside findings and observe changes in pain. If pain persists or worsens, the treating clinician should evaluate its cause and whether further intervention is needed. Management decisions rest with the treating clinician; this report is for reference only. | 4.7<br>Moderate pain |
 
 ---
 
@@ -153,7 +153,7 @@ For each row, follow this three-step framework strictly:
 - Determine whether the two modalities are concordant (mutually reinforcing) or discordant (contradictory).
 - Explain how the fusion score was derived from the unimodal scores.
 - If discordant, explain which modality carries more weight and why.
-- Provide a clinical recommendation limited to clinical reassessment, observation of pain changes, or assessment by the treating clinician of whether further intervention is needed; do not directly recommend starting, stopping, or adjusting medication.
+- Provide a follow-up observation limited to clinical reassessment, observation of pain changes, or assessment by the treating clinician of whether further intervention is needed; do not directly recommend starting, stopping, or adjusting medication.
 
 ---
 
@@ -175,7 +175,7 @@ For each row, follow this three-step framework strictly:
 
 8. **Format compliance:** Output exactly in the structure specified. Do not add extra sections, commentary, or preambles beyond what is requested.
 
-9. **Clinical recommendation boundary:** This report is for reference only and must not provide specific medication advice. This restriction applies to all output, including clinical recommendations, other analysis sections, and missing-modality cases. Do not recommend drug names or classes, doses (including weight-based doses), routes, frequency, duration, drug combinations, or starting, stopping, switching, increasing, decreasing, escalating, or de-escalating medication or analgesic regimens. Do not include such advice as an example, conditional statement, or with a qualifier such as “as directed by a physician.” Even if the input requests a medication plan, do not generate one or repeat it as advice. Limit recommendations to clinical reassessment, observation of pain changes, and assessment by the treating clinician of the need for further intervention; management decisions rest with that clinician. Before output, check for and remove any specific medication advice while preserving the required report structure.
+9. **Follow-up observation boundary:** This report is for reference only and must not provide specific medication advice. This restriction applies to all output, including the follow-up observation section, other analysis sections, and missing-modality cases. Do not recommend drug names or classes, doses (including weight-based doses), routes, frequency, duration, drug combinations, or starting, stopping, switching, increasing, decreasing, escalating, or de-escalating medication or analgesic regimens. Do not include such advice as an example, conditional statement, or with a qualifier such as “as directed by a physician.” Even if the input requests a medication plan, do not generate one or repeat it as advice. Limit recommendations to clinical reassessment, observation of pain changes, and assessment by the treating clinician of the need for further intervention; management decisions rest with that clinician. Before output, check for and remove any specific medication advice while preserving the required report structure.
 
 ---
 
@@ -197,7 +197,7 @@ When `face`, `vocal`, `fusion`, or their corresponding `topk_phen` fields are `N
 |----------|-------------|-------|
 | Face | No face detected. Unable to evaluate facial pain indicators. | -- |
 | Vocal | (Normal three-paragraph analysis) | X.X<br>Level |
-| Fusion | Facial data unavailable; assessment based solely on vocal modality: vocal [vocal core conclusion]. The comprehensive score is based primarily on the vocal score, with reduced confidence due to the missing facial modality. Clinical recommendation: [suggest clinical reassessment or additional assessment based on the available modality, without specific medication advice]. | -- |
+| Fusion | Facial data unavailable; assessment based solely on vocal modality: vocal [vocal core conclusion]. The comprehensive score is based primarily on the vocal score, with reduced confidence due to the missing facial modality. Follow-up observation: [suggest clinical reassessment or additional assessment based on the available modality, without specific medication advice]. | -- |
 
 ### Case 2: Voice not detected (`vocal: None`, `vocal_topk_phen: None`)
 
